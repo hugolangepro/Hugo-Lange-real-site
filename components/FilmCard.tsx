@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Film, categoryLabels, youtubeThumb } from "@/data/films";
 
 // Grid card: film image, video plays (muted) on hover.
+// On touch devices (no real hover), the preview is disabled so a single
+// tap goes straight to the film page.
 export default function FilmCard({ film }: { film: Film }) {
   const [hovered, setHovered] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
 
   return (
     <Link
@@ -23,7 +30,7 @@ export default function FilmCard({ film }: { film: Film }) {
           alt={film.title}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        {hovered && film.youtubeId && (
+        {canHover && hovered && film.youtubeId && (
           <iframe
             className="pointer-events-none absolute inset-0 h-full w-full scale-[1.35]"
             src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${film.youtubeId}&modestbranding=1&rel=0`}
