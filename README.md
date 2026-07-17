@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hugo Lange — Site réalisateur (v2)
 
-## Getting Started
+Refonte inspirée de la grammaire danikbartolini.com : home vidéo plein écran,
+grille de projets avec vidéo au survol, une page par film, footer riche.
 
-First, run the development server:
+## Lancer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Où éditer le contenu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tout le contenu est dans deux fichiers, aucun besoin de toucher aux composants :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **`data/films.ts`** — tes films : titre, année, catégorie (narratif /
+  documentaire / commercial), logline, synopsis, sélections & récompenses,
+  crédits d'équipe, photogrammes. Les champs marqués `TODO` sont à compléter.
+  Ajouter un film = ajouter un objet au tableau.
+- **`data/site.ts`** — email, ville, réseaux sociaux, bio, vidéo de home.
 
-## Learn More
+## Médias à fournir
 
-To learn more about Next.js, take a look at the following resources:
+- **`public/hero.mp4`** — ton montage best-of pour la home (recommandé :
+  H.264, 1080p, < 15 Mo, sans son). Tant qu'il n'existe pas, l'image
+  `heroPoster` s'affiche à la place.
+- **`public/posters/…`** — affiches des films (sinon la miniature YouTube est utilisée).
+- **`public/stills/…`** — photogrammes pour les pages films.
+- **`public/portrait.jpg`** — portrait pour la page About (décommenter dans `app/about/page.tsx`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — hero vidéo + selected work + bande festivals
+- `/work` — grille complète, filtres Narratif / Documentaire / Commercial
+- `/films/[slug]` — page dédiée par film
+- `/about`, `/contact`
 
-## Deploy on Vercel
+## Déploiement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Compatible Vercel sans configuration : pousser sur GitHub puis importer le repo.

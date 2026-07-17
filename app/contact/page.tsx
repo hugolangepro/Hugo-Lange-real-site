@@ -1,22 +1,33 @@
+import type { Metadata } from "next";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = { title: "Contact" };
+
 export default function ContactPage() {
   return (
-    <div className="space-y-12 text-center">
-      <img
-        src="/photo_hugo_lange.jpg" // place l'image dans /public/moi.jpg
-        className="w-50 h-50 object-cover rounded-full mx-auto shadow-lg"
-        alt="Photo de moi"
-      />
-
-      <p className="max-w-xl mx-auto opacity-80 leading-relaxed">
-        Auteur et Réalisateur de court-métrage
+    <section className="flex min-h-svh flex-col justify-center px-6 py-32 md:px-10">
+      <p className="mb-6 text-xs uppercase tracking-[0.25em] text-white/40">
+        Get in touch
       </p>
-
       <a
-        href="hugo.lange@orange.fr"
-        className="inline-block text-lg font-semibold underline hover:opacity-70"
+        href={`mailto:${site.email}?subject=Contact%20via%20le%20site`}
+        className="font-(family-name:--font-display) text-[7vw] font-black uppercase leading-none break-all transition-opacity hover:opacity-70 md:text-[4.5vw]"
       >
-        hugo.lange@orange.fr
+        {site.email}
       </a>
-    </div>
+      <div className="mt-16 flex gap-8 text-xs uppercase tracking-[0.2em]">
+        {site.socials.map((s) => (
+          <a
+            key={s.label}
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            className="text-white/60 hover:text-white"
+          >
+            {s.label} ↗
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }

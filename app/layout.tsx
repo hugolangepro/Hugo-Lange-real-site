@@ -1,27 +1,49 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import { ReactNode } from "react";
+import { Archivo, Inter } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import Cursor from "@/components/Cursor";
+import { site } from "@/data/site";
 
-export const metadata = {
-  title: "Hugo Lange",
-  description: "Réalisateur de courts-métrages",
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  weight: ["500", "700", "900"],
+});
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s — ${site.name}` },
+  description: site.description,
+  openGraph: {
+    title: site.name,
+    description: site.description,
+    type: "website",
+    locale: "en_US",
+    images: ["/og.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
+    images: ["/og.jpg"],
+  },
 };
-
-import { Poiret_One } from "next/font/google";
-
-const poiret = Poiret_One({ weight: "400", subsets: ["latin"] });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
-      <body className={`bg-black text-white ${poiret.className}`}>
-        <header className="p-6 flex justify-between items-center border-b border-white/20">
-          <h1 className="text-xl font-semibold">HUGO LANGE</h1>
-          <nav className="flex gap-6">
-            <a href="/" className="hover:opacity-70">FILMS</a>
-            <a href="/contact" className="hover:opacity-70">CONTACT</a>
-          </nav>
-        </header>
-        <main className="p-8 max-w-4xl mx-auto">{children}</main>
+    <html lang="en">
+      <body className={`${archivo.variable} ${inter.variable} antialiased`}>
+        <SmoothScroll />
+        <Cursor />
+        <Nav />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
