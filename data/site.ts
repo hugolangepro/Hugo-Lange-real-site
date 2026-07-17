@@ -25,7 +25,7 @@ Trained as a pianist and composer at the Grenoble Conservatory of Music, I compo
     name: "Voici Studio",
     url: "https://www.voici-studio.com",
     blurb:
-      "Hugo is also the founder of Voici Studio, a video production studio based in Grenoble.",
+      "I founded Voici Studio, a video production studio based in Grenoble.",
   },
   // About portrait — put the photo at /public/portrait.jpg
   portrait: "/portrait.jpg",
