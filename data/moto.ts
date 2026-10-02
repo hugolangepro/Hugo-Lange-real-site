@@ -14,7 +14,7 @@
 export interface Race {
   name: string;
   days?: number;
-  prod: string;
+  prod?: string; // société de production — omettre si non renseigné, rien ne s'affiche
   level?: string; // classification UCI, ex. "UCI 2.1" — laisser vide si incertain
 }
 
@@ -30,13 +30,22 @@ export const seasons: Season[] = [
   {
     year: "2026",
     races: [
-      { name: "Tour de l'Ain", days: 3, prod: "AVEO", level: "UCI 2.1" },
+      // TODO : nombre de jours sur l'Avenir 2026 (7 étapes du 20 au 26 août ;
+      // tu en avais fait 7 en 2024 et 6 en 2025) + société de production.
+      { name: "Tour de l'Avenir", prod: "", level: "Coupe des Nations U23" },
       { name: "Ain Bugey Valromey Tour", days: 5, prod: "Explora" },
       { name: "Alpes Isère Tour", days: 5, prod: "Explora" },
+      { name: "Tour de l'Ain", days: 3, prod: "AVEO", level: "UCI 2.1" },
+      // TODO : productions des quatre courses ci-dessous.
+      { name: "Classique Puisaye-Forterre", days: 1, level: "UCI Juniors · Coupe de France" },
+      { name: "À travers les Hauts-de-France", days: 1 },
+      { name: "Triathlon Séries — Albi", days: 1, level: "D1/D2 · Championnat de France des clubs" },
       { name: "Alpes Grésivaudan Classique", days: 1, prod: "Explora" },
       { name: "Classique des Alpes", days: 1, prod: "Explora" },
       { name: "Paris–Troyes", days: 1, prod: "AVEO" },
       { name: "Grand Prix de Chambéry", days: 1, prod: "Explora" },
+      // À AJOUTER après le week-end : Triathlon Séries — Cabourg
+      // (finale du circuit + Championnats de France de Paratriathlon, 3-4 octobre)
     ],
   },
   {

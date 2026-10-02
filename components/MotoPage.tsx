@@ -281,8 +281,12 @@ export default function MotoPage({ lang }: { lang: Lang }) {
                           )}
                         </span>
                         <span className="text-[13px] whitespace-nowrap text-white/40">
-                          {r.prod}
-                          {r.days ? ` · ${r.days} ${t.day}` : ""}
+                          {/* Production et durée sont toutes deux facultatives :
+                              on n'assemble que ce qui est renseigné, pour éviter
+                              un séparateur « · » orphelin. */}
+                          {[r.prod, r.days ? `${r.days} ${t.day}` : null]
+                            .filter(Boolean)
+                            .join(" · ")}
                         </span>
                       </li>
                     ))}
