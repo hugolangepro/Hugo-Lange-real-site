@@ -5,6 +5,8 @@
 // Set `published: false` to keep a film hidden (data ready, not shown).
 // ============================================================
 
+import { palmares } from "./palmares.generated";
+
 export type Category = "narratif" | "documentaire" | "commercial";
 
 export const categoryLabels: Record<Category, string> = {
@@ -17,6 +19,7 @@ export interface Festival {
   name: string;
   year?: string;
   award?: string; // e.g. "Grand Jury Prize" — leave out for a simple selection
+  laurel?: string; // chemin du laurier dans /public/laurels — généré par l'app Festivals
 }
 
 export interface Credit {
@@ -73,15 +76,7 @@ export const films: Film[] = [
       "/stills/feline/JUL07053.jpg",
       "/stills/feline/JUL07074.jpg",
     ],
-    festivals: [
-      { name: "67e Rencontres de Prades", year: "2026" },
-      { name: "Troubadours_org", year: "2026" },
-      { name: "Festival de courts-métrages d'Entraigues (Le choix des anges)", year: "2026" },
-      {
-        name: "12e Festival International du Film de Fiction Historique",
-        award: "Out of Competition Screening",
-      },
-    ],
+    festivals: palmares["feline"] ?? [],
     creditSections: [
       {
         title: "Cast",
@@ -123,12 +118,7 @@ export const films: Film[] = [
     role: "Written, filmed and edited",
     youtubeId: "", // TODO: add when released
     published: false, // ← passe à true (ou supprime la ligne) pour publier
-    festivals: [
-      {
-        name: "Concours CROUS du film court",
-        award: "1st Regional Prize", // en attente des résultats nationaux
-      },
-    ],
+    festivals: palmares["aigre-doux"] ?? [],
     creditSections: [
       {
         title: "Cast",
@@ -151,13 +141,7 @@ export const films: Film[] = [
     category: "narratif",
     role: "Written, directed, edited & co-composed",
     youtubeId: "SL5EPjoZ8ZI",
-    festivals: [
-      { name: "Festival du Court-Métrage CineMovida (3e édition)" }, // TODO: distinction "?" à confirmer
-      { name: "On court à la baleine" },
-      { name: "Courts Sur la Ville", award: "Grand Prix" },
-      { name: "Trevad Festival" },
-      { name: "Concours CROUS du film court", award: "2nd Regional Prize" },
-    ],
+    festivals: palmares["if-not-now-when"] ?? [],
     creditSections: [
       {
         title: "Crew",
