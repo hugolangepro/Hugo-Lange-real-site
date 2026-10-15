@@ -62,6 +62,8 @@ app/
 │
 └── (bare)/               ⟵ PAGES AUTONOMES — aucune nav, aucun footer
     ├── layout.tsx        Rend uniquement ses enfants
+    ├── photo/
+    │   └── page.tsx      Portfolio photo → /photo (contenu : data/photos.ts)
     └── cadrage-moto/
         ├── page.tsx      Version française  → /cadrage-moto
         └── en/page.tsx   Version anglaise   → /cadrage-moto/en
@@ -163,6 +165,24 @@ Quatre mécanismes s'additionnent.
 
 Ce dispositif rend la page **introuvable, pas secrète** : toute personne
 recevant le lien peut le transmettre.
+
+---
+
+## Le portfolio photo : non répertorié
+
+`/photo` suit exactement le même dispositif que `/cadrage-moto` : absent du
+menu et du sitemap, `noindex` dans les métadonnées, en-tête `X-Robots-Tag` sur
+`/photo` et `/photo/*` (donc aussi sur les fichiers image).
+
+- **Contenu et ordre** → `data/photos.ts`. Chaque bloc a une mise en page :
+  `full` (plein cadre), `solo` (seule et très haute), `pair`, `trio`.
+  La taille traduit l'importance : tags Finder rouge → full/solo,
+  orange → pair, sans tag → trio.
+- **Fichiers** → `public/photo/lg/` (2200 px) et `public/photo/sm/` (1000 px),
+  servis via `srcset`. Image de partage : `public/photo/og.jpg`.
+- **Ajouter une photo** : exporter les deux tailles sous le même nom dans
+  `lg/` et `sm/`, puis l'ajouter à un bloc de `data/photos.ts` avec ses
+  dimensions (largeur, hauteur de la version `lg`).
 
 ---
 

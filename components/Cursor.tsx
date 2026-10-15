@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 // Curseur personnalisé : anneau qui suit la souris avec inertie,
-// devient un bouton "PLAY" au survol des éléments [data-cursor="play"].
+// devient une pastille au survol des éléments [data-cursor="…"] :
+// la valeur de l'attribut est le texte affiché ("play" → PLAY, "view" → VIEW).
 // Rendu uniquement sur les appareils avec souris (pointer: fine).
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
-  const [play, setPlay] = useState(false);
+  const [label, setLabel] = useState<string | null>(null);
+  const play = label !== null;
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -26,7 +28,9 @@ export default function Cursor() {
     };
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      setPlay(!!target.closest('[data-cursor="play"]'));
+      const hit = target.closest<HTMLElement>("[data-cursor]");
+      if (hit?.dataset.cursor) setLabel(hit.dataset.cursor);
+      else setLabel(null);
     };
     const tick = () => {
       cx += (x - cx) * 0.35;
@@ -59,7 +63,7 @@ export default function Cursor() {
           play ? "opacity-100" : "opacity-0"
         }`}
       >
-        Play
+        {label ?? ""}
       </span>
     </div>
   );
