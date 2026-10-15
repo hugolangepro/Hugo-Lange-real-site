@@ -174,14 +174,14 @@ recevant le lien peut le transmettre.
 menu et du sitemap, `noindex` dans les métadonnées, en-tête `X-Robots-Tag` sur
 `/photo` et `/photo/*` (donc aussi sur les fichiers image).
 
-- **Contenu et ordre** → `data/photos.ts`. Chaque bloc a une mise en page :
-  `full` (plein cadre), `solo` (seule et très haute), `pair`, `trio`.
-  La taille traduit l'importance : tags Finder rouge → full/solo,
-  orange → pair, sans tag → trio.
-- **Fichiers** → `public/photo/lg/` (2200 px) et `public/photo/sm/` (1000 px),
+- **Contenu et ordre** → `data/photos.ts`. Ouverture plein écran, puis grille à hauteur égale (paysage = 2 colonnes, portrait = 1), importance décroissante de haut en bas.
+
+  Ordre : tags Finder rouge, puis orange, puis sans tag.
+  Portraits recadrés en 4:5 (bas coupé).
+- **Fichiers** → `public/photo/lg/` (3000 px, plein écran) et `public/photo/md/` (1400 px, grille), plus `public/photo/hero.jpg` (4200 px),
   servis via `srcset`. Image de partage : `public/photo/og.jpg`.
 - **Ajouter une photo** : exporter les deux tailles sous le même nom dans
-  `lg/` et `sm/`, puis l'ajouter à un bloc de `data/photos.ts` avec ses
+  `lg/` et `md/`, puis l'ajouter à un bloc de `data/photos.ts` avec ses
   dimensions (largeur, hauteur de la version `lg`).
 
 ---

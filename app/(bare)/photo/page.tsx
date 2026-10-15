@@ -9,12 +9,12 @@ import { photoPage } from "@/data/photos";
 // Accessible uniquement par le lien direct hugolange.com/photo.
 export const metadata: Metadata = {
   title: { absolute: `${photoPage.title} — Hugo Lange` },
-  description: photoPage.subtitle,
+  description: "Photographs by Hugo Lange.",
   robots: { index: false, follow: false, nocache: true },
   alternates: { canonical: "/photo" },
   openGraph: {
     title: `${photoPage.title} — Hugo Lange`,
-    description: photoPage.subtitle,
+    description: "Photographs by Hugo Lange.",
     images: ["/photo/og.jpg"],
   },
   twitter: {

@@ -117,3 +117,22 @@ body {
 .lightbox-img {
   animation: lightbox-in 0.45s ease both;
 }
+
+/* ===== Grille du portfolio photo =====
+   Toutes les rangées ont la hauteur d'un portrait 4:5 : un portrait
+   remplit une colonne, un paysage deux. Les unités cqw se réfèrent à
+   la largeur du conteneur .photo-grid-wrap (= largeur de la grille). */
+.photo-grid-wrap {
+  container-type: inline-size;
+}
+.photo-grid {
+  grid-auto-rows: calc((100cqw - 0.75rem) / 2 * 1.25);
+}
+@media (min-width: 768px) {
+  .photo-grid {
+    grid-auto-rows: calc((100cqw - 2.5rem) / 3 * 1.25);
+  }
+}
+.photo-cell {
+  animation: lightbox-in 0.8s ease both;
+}

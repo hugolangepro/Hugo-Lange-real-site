@@ -1,69 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Reveal from "@/components/Reveal";
-import { allPhotos, blocks, photoPage, type Photo } from "@/data/photos";
+import { allPhotos, photoPage, photos, type Photo } from "@/data/photos";
 import { site } from "@/data/site";
 
 // ============================================================
 // PORTFOLIO PHOTO — page autonome /photo (non répertoriée).
 // Contenu et ordre : data/photos.ts.
-// La taille d'une image traduit son importance : plein cadre (rouge),
-// solo ou paire (orange), trio (sans tag). Clic → lightbox.
+// Ouverture plein écran, puis une grille où toutes les photos ont la
+// même hauteur (paysage = 2 colonnes, portrait = 1). L'importance
+// descend du haut vers le bas. Clic sur une photo → plein écran.
 // ============================================================
 
 const lg = (p: Photo) => `/photo/lg/${p.src}`;
-const sm = (p: Photo) => `/photo/sm/${p.src}`;
-const srcSet = (p: Photo) => `${sm(p)} 1000w, ${lg(p)} 2200w`;
-const indexOf = (p: Photo) => allPhotos.indexOf(p);
+const md = (p: Photo) => `/photo/md/${p.src}`;
+const isLandscape = (p: Photo) => p.w > p.h;
 const pad = (n: number) => String(n).padStart(2, "0");
 const total = pad(allPhotos.length);
 
-// ---------- Une planche : image + numéro ----------
-function Plate({
-  photo,
-  sizes,
-  onOpen,
-  className = "",
-  imgClassName = "",
-}: {
-  photo: Photo;
-  sizes: string;
-  onOpen: (i: number) => void;
-  className?: string;
-  imgClassName?: string;
-}) {
-  const i = indexOf(photo);
-  return (
-    <figure className={className}>
-      <button
-        type="button"
-        onClick={() => onOpen(i)}
-        data-cursor="view"
-        aria-label={`Open photograph ${i + 1}`}
-        className="group block w-full overflow-hidden bg-white/[0.03]"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={sm(photo)}
-          srcSet={srcSet(photo)}
-          sizes={sizes}
-          width={photo.w}
-          height={photo.h}
-          loading="lazy"
-          decoding="async"
-          alt=""
-          className={`h-auto w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02] ${imgClassName}`}
-        />
-      </button>
-      <figcaption className="mt-3 text-[10px] tabular-nums uppercase tracking-[0.25em] text-white/35">
-        {pad(i + 1)}
-      </figcaption>
-    </figure>
-  );
-}
-
-// ---------- Lightbox plein écran ----------
+// ---------- Plein écran ----------
 function Lightbox({
   index,
   onClose,
@@ -83,10 +38,10 @@ function Lightbox({
       if (e.key === "ArrowLeft") onNav(-1);
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [onClose, onNav]);
 
@@ -103,6 +58,7 @@ function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
+      data-lenis-prevent
       className="lightbox-in fixed inset-0 z-[90] flex flex-col bg-ink"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -125,7 +81,13 @@ function Lightbox({
         </button>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 md:px-24 md:pb-10">
+      {/* Clic sur le fond noir = fermer */}
+      <div
+        className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-4 md:px-24 md:pb-10"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={photo.src}
@@ -133,12 +95,11 @@ function Lightbox({
           alt=""
           className="lightbox-img max-h-full max-w-full object-contain"
         />
-        {/* Zones de clic gauche / droite */}
         <button
           type="button"
           aria-label="Previous"
           onClick={() => onNav(-1)}
-          className="arrow-link absolute inset-y-0 left-0 hidden w-1/4 items-center justify-start pl-8 text-2xl text-white/40 hover:text-white md:flex"
+          className="arrow-link absolute inset-y-0 left-0 hidden w-24 items-center justify-center text-2xl text-white/40 hover:text-white md:flex"
         >
           <span className="arrow arrow-l">←</span>
         </button>
@@ -146,7 +107,7 @@ function Lightbox({
           type="button"
           aria-label="Next"
           onClick={() => onNav(1)}
-          className="arrow-link absolute inset-y-0 right-0 hidden w-1/4 items-center justify-end pr-8 text-2xl text-white/40 hover:text-white md:flex"
+          className="arrow-link absolute inset-y-0 right-0 hidden w-24 items-center justify-center text-2xl text-white/40 hover:text-white md:flex"
         >
           <span className="arrow arrow-r">→</span>
         </button>
@@ -194,146 +155,82 @@ export default function PhotoPortfolio() {
             onClick={() => setOpen(0)}
             data-cursor="view"
             aria-label="Open photograph 1"
-            className="absolute inset-0"
+            className="absolute inset-0 cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={lg(hero)}
+              src="/photo/hero.jpg"
               alt=""
+              width={hero.w}
+              height={hero.h}
               fetchPriority="high"
               className="hero-fade h-full w-full object-cover"
             />
           </button>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-10">
-            <div>
-              <h1 className="hero-line font-(family-name:--font-display) text-6xl leading-[0.95] font-bold uppercase tracking-wide md:text-8xl"
-                style={{ animationDelay: "0.4s" }}
-              >
-                {photoPage.title}
-              </h1>
-              <p
-                className="hero-line mt-4 max-w-md text-sm text-white/70 md:text-base"
-                style={{ animationDelay: "0.6s" }}
-              >
-                {photoPage.subtitle}
-              </p>
-            </div>
-            <p
-              className="hero-line hidden pb-3 text-xs tabular-nums uppercase tracking-[0.3em] text-white/70 md:block"
-              style={{ animationDelay: "0.8s" }}
+            <h1
+              className="hero-line font-(family-name:--font-display) text-6xl leading-[0.95] font-bold uppercase tracking-wide md:text-8xl"
+              style={{ animationDelay: "0.4s" }}
             >
-              {total} plates ↓
+              {photoPage.title}
+            </h1>
+            <p
+              className="hero-line hidden pb-3 text-xs uppercase tracking-[0.3em] text-white/70 md:block"
+              style={{ animationDelay: "0.7s" }}
+            >
+              Scroll ↓
             </p>
           </div>
         </section>
 
-        {/* ===== Séquence ===== */}
-        <div className="space-y-24 py-24 md:space-y-40 md:py-40">
-          {blocks.map((b, bi) => {
-            if (b.layout === "full") {
-              return (
-                <Reveal key={bi}>
-                  <Plate
-                    photo={b.photos[0]}
-                    sizes="100vw"
-                    onOpen={setOpen}
-                    className="[&_figcaption]:px-6 md:[&_figcaption]:px-10"
-                  />
-                </Reveal>
-              );
-            }
-            if (b.layout === "solo") {
-              const ph = b.photos[0];
-              return (
-                <Reveal key={bi} className="flex justify-center px-6">
-                  <Plate
-                    photo={ph}
-                    sizes="(min-width: 768px) 70vh, 90vw"
-                    onOpen={setOpen}
-                    className="w-full md:w-auto"
-                    imgClassName="md:h-[88vh] md:w-auto"
-                  />
-                </Reveal>
-              );
-            }
-            if (b.layout === "pair") {
-              return (
-                <div
-                  key={bi}
-                  className="grid items-start gap-10 px-6 md:grid-cols-2 md:gap-8 md:px-10"
-                >
-                  {b.photos.map((ph, k) => (
-                    <Reveal key={ph.src} delay={k * 130}>
-                      <Plate
-                        photo={ph}
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                        onOpen={setOpen}
-                      />
-                    </Reveal>
-                  ))}
-                </div>
-              );
-            }
-            // trio — les moins mises en avant : plus petites, plus de marge
+        {/* ===== Grille : même hauteur pour toutes les photos ===== */}
+        <section className="px-6 py-6 md:px-10 md:py-10">
+          <div className="photo-grid-wrap">
+          <div className="photo-grid grid grid-flow-row-dense grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+          {photos.map((ph, k) => {
+            const i = k + 1; // index dans allPhotos (le hero est 0)
+            const wide = isLandscape(ph);
             return (
-              <div
-                key={bi}
-                className="mx-auto grid max-w-6xl items-start gap-10 px-12 md:grid-cols-3 md:gap-6 md:px-10"
-              >
-                {b.photos.map((ph, k) => (
-                  <Reveal key={ph.src} delay={k * 110}>
-                    <Plate
-                      photo={ph}
-                      sizes="(min-width: 768px) 33vw, 80vw"
-                      onOpen={setOpen}
-                    />
-                  </Reveal>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* ===== Index : planche-contact ===== */}
-        <section className="border-t border-white/10 px-6 py-20 md:px-10">
-          <Reveal>
-            <div className="mb-10 flex items-baseline justify-between">
-              <h2 className="font-(family-name:--font-display) text-3xl font-bold uppercase md:text-5xl">
-                Index
-              </h2>
-              <p className="text-xs tabular-nums uppercase tracking-[0.2em] text-white/40">
-                [{allPhotos.length}]
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-12">
-            {allPhotos.map((ph, i) => (
               <button
                 key={ph.src}
                 type="button"
                 onClick={() => setOpen(i)}
                 data-cursor="view"
                 aria-label={`Open photograph ${i + 1}`}
-                className="group relative aspect-square overflow-hidden bg-white/[0.03]"
+                className={`photo-cell group relative cursor-pointer overflow-hidden bg-white/[0.03] ${
+                  wide ? "col-span-2" : "col-span-1"
+                }`}
+                style={{ animationDelay: `${Math.min(k, 8) * 60}ms` }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={sm(ph)}
+                  src={md(ph)}
+                  srcSet={`${md(ph)} 1400w, ${lg(ph)} 3000w`}
+                  sizes={
+                    wide
+                      ? "(min-width: 768px) 66vw, 100vw"
+                      : "(min-width: 768px) 33vw, 50vw"
+                  }
+                  width={ph.w}
+                  height={ph.h}
+                  loading={k < 6 ? "eager" : "lazy"}
+                  decoding="async"
                   alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-60 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-1.5 top-1 text-[9px] tabular-nums text-white/70">
+                <span className="pointer-events-none absolute bottom-2 left-2.5 text-[10px] tabular-nums tracking-[0.2em] text-white/0 transition-colors duration-300 group-hover:text-white/80">
                   {pad(i + 1)}
                 </span>
               </button>
-            ))}
+            );
+          })}
+          </div>
           </div>
         </section>
 
         {/* ===== Pied de page ===== */}
-        <footer className="border-t border-white/10 px-6 py-14 md:px-10">
+        <footer className="mt-16 border-t border-white/10 px-6 py-14 md:px-10">
           <div className="flex flex-col gap-6 text-xs uppercase tracking-[0.15em] md:flex-row md:items-end md:justify-between">
             <div className="space-y-2">
               <p className="text-white/40">Contact</p>
