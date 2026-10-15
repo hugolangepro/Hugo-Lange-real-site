@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { allPhotos, photoPage, photos, type Photo } from "@/data/photos";
 import { site } from "@/data/site";
 
@@ -229,44 +230,16 @@ export default function PhotoPortfolio() {
           </div>
         </section>
 
-        {/* ===== Pied de page ===== */}
-        <footer className="mt-16 border-t border-white/10 px-6 py-14 md:px-10">
-          <div className="flex flex-col gap-6 text-xs uppercase tracking-[0.15em] md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2">
-              <p className="text-white/40">Contact</p>
-              <a
-                href={`mailto:${site.email}?subject=Photography`}
-                className="nav-link font-(family-name:--font-display) text-2xl font-bold normal-case tracking-normal md:text-4xl"
-              >
-                {site.email}
-              </a>
-            </div>
-            <div className="flex gap-8">
-              <a href="/" className="nav-link text-white/60 hover:text-white">
-                Films →
-              </a>
-              {site.socials
-                .filter((s) => s.label === "Instagram")
-                .map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nav-link text-white/60 hover:text-white"
-                  >
-                    {s.label} ↗
-                  </a>
-                ))}
-            </div>
-          </div>
-          <p className="mt-14 text-[10px] uppercase tracking-[0.2em] text-white/30">
-            © {new Date().getFullYear()} {site.name} — All photographs
-          </p>
-        </footer>
+        <div className="h-10 md:h-16" />
       </main>
 
-      {open !== null && <Lightbox index={open} onClose={close} onNav={nav} />}
+      {/* Rendu directement dans <body> : aucun conteneur parent ne peut
+          décaler ou recadrer le plein écran. */}
+      {open !== null &&
+        createPortal(
+          <Lightbox index={open} onClose={close} onNav={nav} />,
+          document.body
+        )}
     </>
   );
 }

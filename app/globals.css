@@ -29,9 +29,12 @@ body {
     opacity: 0;
     transform: translateY(12px);
   }
+  /* "none" et non translateY(0) : une transformation résiduelle ferait de
+     ce conteneur le repère des éléments position:fixed (lightbox, menus),
+     qui se retrouveraient calés sur toute la hauteur de la page. */
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
