@@ -9,8 +9,9 @@ export const palmares: Record<string, Festival[]> = {
     { name: "Concours CROUS du film court", year: "2026", award: "1st Regional Prize" },
   ],
   "feline": [
+    { name: "Un Brin de Court (Vichy)", year: "2026", award: "Special Jury Mention — Theme: Resistance" },
+    { name: "On court à la baleine", year: "2026", award: "Professional Jury Award — Very Short Film category" },
     { name: "Festival international du film de fiction historique", year: "2026", award: "Out of Competition" },
-    { name: "On court à la baleine", year: "2026" },
     { name: "Festival de courts-métrages d'Entraigues (Le choix des anges)", year: "2026" },
     { name: "Rencontres de Prades", year: "2026" },
     { name: "Troubadours_org", year: "2026" },
