@@ -2,7 +2,13 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { ReactNode } from "react";
 import { Archivo, Inter } from "next/font/google";
+import Script from "next/script";
 import { site } from "@/data/site";
+
+// Mesure d'audience : Umami auto-hébergé (sans cookie) + marqueurs communs aux sites (public/mesure.js).
+// Vider UMAMI_ID désactive tout.
+const UMAMI_SRC = "https://umami-theta-lake.vercel.app/stats";
+const UMAMI_ID = "2452755f-a9a4-4861-a1c6-39ce1aa06962";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -46,6 +52,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <body className={`${archivo.variable} ${inter.variable} antialiased`}>
         {children}
+        {UMAMI_ID && (
+          <>
+            <Script
+              src={UMAMI_SRC}
+              data-website-id={UMAMI_ID}
+              data-domains="hugolange.com,www.hugolange.com"
+              strategy="afterInteractive"
+            />
+            <Script src="/mesure.js" strategy="afterInteractive" />
+          </>
+        )}
       </body>
     </html>
   );
